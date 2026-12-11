@@ -1,6 +1,6 @@
 /* شات متعدد الموديلات — service worker */
 var CACHE = 'mmc-v1';
-var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(
