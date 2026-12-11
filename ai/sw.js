@@ -1,5 +1,5 @@
 /* شات متعدد الموديلات — service worker */
-var CACHE = 'mmc-v1';
+var CACHE = 'mmc-v2';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', function(e){
