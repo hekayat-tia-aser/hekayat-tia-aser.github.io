@@ -1,5 +1,5 @@
 /* ترجمة فورية — service worker (app shell cache only) */
-var CACHE = "tarjem-v1";
+var CACHE = "tarjem-v2";
 var ASSETS = [
   "./",
   "./index.html",
@@ -18,10 +18,11 @@ self.addEventListener("install", function (event) {
 });
 
 self.addEventListener("activate", function (event) {
+  // Only clear this app's own caches; other apps on the same origin keep theirs.
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
-        return k === CACHE ? null : caches.delete(k);
+        return (k.indexOf("tarjem-") === 0 && k !== CACHE) ? caches.delete(k) : null;
       }));
     }).then(function () { return self.clients.claim(); })
   );
