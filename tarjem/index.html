@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ترجمة فورية — أدواتي</title>
+<meta name="description" content="ترجمة فورية أثناء الكتابة، لأكثر من 90 لغة، مع كشف لغة النص تلقائياً. مجانية بالكامل، بدون تسجيل وبدون تتبع.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ترجمة">
+<style>
+  :root{
+    --teal:#0f766e; --blue:#1d4ed8; --ink:#0b1f3a; --muted:#5b6b80;
+    --bg:#f4f7fb; --card:#ffffff; --line:#e2e8f2; --ok:#15803d; --warn:#b45309;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;
+    min-height:100dvh; display:flex; flex-direction:column;
+    -webkit-text-size-adjust:100%;
+  }
+  header.top{
+    background:linear-gradient(135deg,#0f766e 0%,#115e9c 55%,#1d4ed8 100%);
+    color:#fff; padding:calc(14px + env(safe-area-inset-top)) 16px 16px;
+    border-radius:0 0 22px 22px; box-shadow:0 6px 20px rgba(15,118,110,.18);
+  }
+  .brand{display:flex; align-items:center; gap:12px; max-width:760px; margin:0 auto}
+  .brand img{width:44px;height:44px;border-radius:12px;background:#fff;padding:2px;flex:none}
+  h1{font-size:1.28rem;margin:0;line-height:1.25}
+  .sub{margin:3px 0 0;font-size:.83rem;opacity:.92;line-height:1.4}
+  main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:14px 14px 6px}
+  .langbar{
+    display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:10px; box-shadow:0 2px 10px rgba(11,31,58,.05);
+  }
+  .lang{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .lang .tag{font-size:.7rem;color:var(--muted);letter-spacing:.02em}
+  .lang .val{font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #target{
+    font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);
+    border:0;background:transparent;padding:0;width:100%;
+    appearance:none;-webkit-appearance:none; outline-offset:4px;
+  }
+  .swap{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    background:#eef6f5;color:var(--teal);font-size:1.15rem;line-height:1;
+    display:grid;place-items:center;cursor:pointer;transition:transform .15s ease,background .15s;
+  }
+  .swap:active{transform:rotate(180deg);background:#dff0ee}
+  .pane{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    margin-top:12px;padding:10px 12px 8px;box-shadow:0 2px 10px rgba(11,31,58,.05);
+  }
+  .pane-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .pane-head span{font-size:.78rem;font-weight:700;color:var(--muted)}
+  .mini{
+    font:inherit;font-size:.78rem;font-weight:700;color:var(--teal);
+    background:#eef6f5;border:1px solid #cfe7e4;border-radius:999px;
+    padding:5px 12px;cursor:pointer;transition:background .15s;
+  }
+  .mini:active{background:#d8eeeb}
+  .mini:disabled{opacity:.45;cursor:default}
+  textarea#src{
+    width:100%;min-height:132px;resize:vertical;border:0;outline:none;
+    font:inherit;font-size:1.06rem;line-height:1.65;color:var(--ink);background:transparent;
+    padding:2px 0;
+  }
+  .outbox{
+    min-height:96px;font-size:1.06rem;line-height:1.7;white-space:pre-wrap;word-wrap:break-word;
+    padding:2px 0;color:#0d2b4a;
+  }
+  .outbox:empty::before{content:"الترجمة هتظهر هنا…";color:#9aa8bb}
+  .counter{font-size:.72rem;color:#9aa8bb;text-align:start;margin-top:2px}
+  .status{min-height:1.2em;font-size:.8rem;color:var(--warn);margin-top:4px;line-height:1.5}
+  .status.busy{color:var(--muted)}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);
+    margin-inline-end:6px;animation:pulse 1s infinite ease-in-out;vertical-align:middle}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+  .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .btn{
+    flex:1;min-width:130px;font:inherit;font-weight:700;font-size:.9rem;
+    border-radius:14px;padding:12px 14px;border:1px solid transparent;cursor:pointer;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--teal),#12608f);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn:active{transform:translateY(1px)}
+  footer{
+    text-align:center;font-size:.76rem;color:var(--muted);
+    padding:14px 16px calc(16px + env(safe-area-inset-bottom));line-height:1.7;
+  }
+  footer a{color:var(--teal);font-weight:700;text-decoration:none}
+  .hidden{display:none!important}
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0b1420;--card:#121d2b;--line:#22303f;--ink:#e8eef6;--muted:#94a6bb}
+    textarea#src,.outbox{color:#e8eef6}
+    .outbox{color:#dbe7f5}
+    .swap{background:#16283a;color:#7dd3c8;border-color:#22303f}
+    .mini{background:#16283a;border-color:#22303f;color:#7dd3c8}
+    .btn.ghost{background:#121d2b;color:#e8eef6}
+    .outbox:empty::before{color:#5f7288}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="icon-192.png" alt="">
+    <div>
+      <h1>ترجمة فورية</h1>
+      <p class="sub">اكتب أي حاجة، والترجمة تظهر وهي بتتكتب.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="langbar" aria-label="اللغات">
+    <div class="lang">
+      <span class="tag">من (تلقائي)</span>
+      <span class="val" id="srcName">كشف تلقائي</span>
+    </div>
+    <button class="swap" id="swap" type="button" aria-label="تبديل اللغتين" title="تبديل اللغتين">⇄</button>
+    <div class="lang">
+      <label class="tag" for="target">إلى</label>
+      <select id="target" aria-label="لغة الترجمة"></select>
+    </div>
+  </section>
+
+  <section class="pane">
+    <div class="pane-head">
+      <span>النص الأصلي</span>
+      <button class="mini" id="clear" type="button">مسح</button>
+    </div>
+    <textarea id="src" dir="auto" rows="5" spellcheck="false" autocapitalize="sentences"
+      placeholder="اكتب هنا… مثلاً: أنا بخير، شكراً لك"></textarea>
+    <div class="counter"><span id="count">0</span> حرف</div>
+  </section>
+
+  <section class="pane">
+    <div class="pane-head">
+      <span>الترجمة</span>
+      <button class="mini" id="copy" type="button" disabled>نسخ</button>
+    </div>
+    <div class="outbox" id="out" dir="auto" aria-live="polite"></div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="actions">
+    <button class="btn ghost hidden" id="install" type="button">تثبيت على الشاشة الرئيسية</button>
+  </div>
+</main>
+
+<footer>
+  مجاني بالكامل · بدون تسجيل · بدون تتبع<br>
+  من موقع <a href="https://hekayat-tia-aser.github.io/my-tools/">أدواتي</a>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var LANGS = [
+    ["af","الأفريكانية","Afrikaans"],["sq","الألبانية","Albanian"],["am","الأمهرية","Amharic"],
+    ["ar","العربية","Arabic"],["hy","الأرمينية","Armenian"],["az","الأذربيجانية","Azerbaijani"],
+    ["eu","الباسكية","Basque"],["be","البيلاروسية","Belarusian"],["bn","البنغالية","Bengali"],
+    ["bs","البوسنية","Bosnian"],["bg","البلغارية","Bulgarian"],["ca","الكتالونية","Catalan"],
+    ["zh-CN","الصينية (المبسطة)","Chinese (Simplified)"],["zh-TW","الصينية (التقليدية)","Chinese (Traditional)"],
+    ["co","الكورسيكية","Corsican"],["hr","الكرواتية","Croatian"],["cs","التشيكية","Czech"],
+    ["da","الدنماركية","Danish"],["nl","الهولندية","Dutch"],["en","الإنجليزية","English"],
+    ["eo","الإسبرانتو","Esperanto"],["et","الإستونية","Estonian"],["tl","الفلبينية","Filipino"],
+    ["fi","الفنلندية","Finnish"],["fr","الفرنسية","French"],["fy","الفريزية","Frisian"],
+    ["gl","الجاليكية","Galician"],["ka","الجورجية","Georgian"],["de","الألمانية","German"],
+    ["el","اليونانية","Greek"],["gu","الغوجاراتية","Gujarati"],["ht","الهايتية","Haitian Creole"],
+    ["ha","الهوسا","Hausa"],["haw","الهاوائية","Hawaiian"],["he","العبرية","Hebrew"],
+    ["hi","الهندية","Hindi"],["hmn","الهمونغية","Hmong"],["hu","الهنغارية","Hungarian"],
+    ["is","الآيسلندية","Icelandic"],["ig","الإيغبو","Igbo"],["id","الإندونيسية","Indonesian"],
+    ["ga","الأيرلندية","Irish"],["it","الإيطالية","Italian"],["ja","اليابانية","Japanese"],
+    ["jv","الجاوية","Javanese"],["kn","الكنادية","Kannada"],["kk","الكازاخية","Kazakh"],
+    ["km","الخميرية","Khmer"],["rw","الكينيارواندية","Kinyarwanda"],["ko","الكورية","Korean"],
+    ["ku","الكردية","Kurdish"],["ky","القيرغيزية","Kyrgyz"],["lo","اللاوية","Lao"],
+    ["la","اللاتينية","Latin"],["lv","اللاتفية","Latvian"],["lt","الليتوانية","Lithuanian"],
+    ["lb","اللوكسمبورغية","Luxembourgish"],["mk","المقدونية","Macedonian"],["mg","الملغاشية","Malagasy"],
+    ["ms","الملايوية","Malay"],["ml","المالايالامية","Malayalam"],["mt","المالطية","Maltese"],
+    ["mi","الماورية","Maori"],["mr","الماراثية","Marathi"],["mn","المنغولية","Mongolian"],
+    ["my","البورمية","Myanmar (Burmese)"],["ne","النيبالية","Nepali"],["no","النرويجية","Norwegian"],
+    ["or","الأورية","Odia"],["ps","البشتوية","Pashto"],["fa","الفارسية","Persian"],
+    ["pl","البولندية","Polish"],["pt","البرتغالية","Portuguese"],["pa","البنجابية","Punjabi"],
+    ["ro","الرومانية","Romanian"],["ru","الروسية","Russian"],["sm","الساموية","Samoan"],
+    ["gd","الغيلية الأسكتلندية","Scots Gaelic"],["sr","الصربية","Serbian"],["st","السيسوتو","Sesotho"],
+    ["sn","الشونا","Shona"],["sd","السندية","Sindhi"],["si","السنهالية","Sinhala"],
+    ["sk","السلوفاكية","Slovak"],["sl","السلوفينية","Slovenian"],["so","الصومالية","Somali"],
+    ["es","الإسبانية","Spanish"],["su","السوندية","Sundanese"],["sw","السواحيلية","Swahili"],
+    ["sv","السويدية","Swedish"],["tg","الطاجيكية","Tajik"],["ta","التاميلية","Tamil"],
+    ["tt","التتارية","Tatar"],["te","التيلوغوية","Telugu"],["th","التايلاندية","Thai"],
+    ["tr","التركية","Turkish"],["tk","التركمانية","Turkmen"],["uk","الأوكرانية","Ukrainian"],
+    ["ur","الأردية","Urdu"],["ug","الأويغورية","Uyghur"],["uz","الأوزبكية","Uzbek"],
+    ["vi","الفيتنامية","Vietnamese"],["cy","الويلزية","Welsh"],["xh","الخوسا","Xhosa"],
+    ["yi","اليديشية","Yiddish"],["yo","اليوروبا","Yoruba"],["zu","الزولو","Zulu"]
+  ];
+
+  var NAME = {};
+  LANGS.forEach(function (l) { NAME[l[0]] = l[1]; });
+
+  var ALIAS = { iw:"he", jw:"jv", in:"id", zh:"zh-CN", fil:"tl", nb:"no", "zh-cn":"zh-CN", "zh-tw":"zh-TW" };
+  var RTL = { ar:1, he:1, fa:1, ur:1, ps:1, sd:1, ug:1, yi:1, ku:1 };
+
+  function normCode(c) {
+    if (!c) return "";
+    var k = String(c);
+    if (ALIAS[k]) return ALIAS[k];
+    if (ALIAS[k.toLowerCase()]) return ALIAS[k.toLowerCase()];
+    var up = k.toUpperCase();
+    if (up === "ZH-CN" || up === "ZH-TW") return up;
+    return k.toLowerCase();
+  }
+  function langName(c) { return NAME[c] || (c ? c.toUpperCase() : ""); }
+  function baseCode(c) { c = normCode(c); return c.indexOf("zh-") === 0 ? c : String(c).split("-")[0]; }
+
+  var srcEl = document.getElementById("src");
+  var outEl = document.getElementById("out");
+  var statusEl = document.getElementById("status");
+  var countEl = document.getElementById("count");
+  var copyBtn = document.getElementById("copy");
+  var clearBtn = document.getElementById("clear");
+  var swapBtn = document.getElementById("swap");
+  var targetSel = document.getElementById("target");
+  var srcNameEl = document.getElementById("srcName");
+  var installBtn = document.getElementById("install");
+
+  var state = { detected: "", out: "" };
+  var timer = null, reqId = 0, controller = null;
+
+  // fill the target select
+  LANGS.slice().sort(function (a, b) { return a[1].localeCompare(b[1], "ar"); }).forEach(function (l) {
+    var o = document.createElement("option");
+    o.value = l[0];
+    o.textContent = l[1] + " — " + l[2];
+    targetSel.appendChild(o);
+  });
+  var saved = "";
+  try { saved = localStorage.getItem("tarjem.target") || ""; } catch (e) {}
+  targetSel.value = (saved && NAME[saved]) ? saved : "en";
+  try { if (localStorage.getItem("tarjem.text")) { srcEl.value = localStorage.getItem("tarjem.text"); } } catch (e) {}
+
+  function setStatus(msg, busy) {
+    statusEl.textContent = "";
+    statusEl.className = "status" + (busy ? " busy" : "");
+    if (!msg) return;
+    if (busy) {
+      var d = document.createElement("span"); d.className = "dot";
+      statusEl.appendChild(d);
+    }
+    statusEl.appendChild(document.createTextNode(msg));
+  }
+  function setOut(t) {
+    state.out = t || "";
+    outEl.textContent = state.out;
+    copyBtn.disabled = !state.out;
+  }
+  function renderSourceLabel() {
+    srcNameEl.textContent = state.detected ? (langName(state.detected) + " · تلقائي") : "كشف تلقائي";
+  }
+
+  // --- engines -------------------------------------------------------------
+  function chunkText(text, size) {
+    if (text.length <= size) return [text];
+    var parts = [], cur = "";
+    var lines = text.split("\n");
+    for (var i = 0; i < lines.length; i++) {
+      var seg = (i ? "\n" : "") + lines[i];
+      while (seg.length > size) {
+        if (cur) { parts.push(cur); cur = ""; }
+        parts.push(seg.slice(0, size));
+        seg = seg.slice(size);
+      }
+      if ((cur + seg).length > size && cur) { parts.push(cur); cur = seg; }
+      else cur += seg;
+    }
+    if (cur) parts.push(cur);
+    return parts;
+  }
+
+  function getJSON(url, signal) {
+    return fetch(url, { signal: signal, headers: { "Accept": "application/json, text/plain, */*" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      });
+  }
+
+  function gtxOnce(url, target, chunk, signal) {
+    return getJSON(url(target, chunk), signal).then(function (data) {
+      var segs = (data && data[0]) || [];
+      var text = segs.map(function (s) { return s && s[0] ? s[0] : ""; }).join("");
+      if (!text) throw new Error("empty");
+      return { text: text, detected: data[2] ? normCode(data[2]) : "" };
+    });
+  }
+
+  function gtx(text, target, signal) {
+    var chunks = chunkText(text, 1400);
+    var out = [], detected = "", i = 0;
+    function step() {
+      if (i >= chunks.length) return { text: out.join(""), detected: detected };
+      var chunk = chunks[i++];
+      return gtxOnce(function (tl, q) {
+        return "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t&tl=" +
+          encodeURIComponent(tl) + "&q=" + encodeURIComponent(q);
+      }, target, chunk, signal).catch(function (err) {
+        if (err && err.name === "AbortError") throw err;
+        return gtxOnce(function (tl, q) {
+          return "https://clients5.google.com/translate_a/single?client=gtx&sl=auto&dt=t&tl=" +
+            encodeURIComponent(tl) + "&q=" + encodeURIComponent(q);
+        }, target, chunk, signal);
+      }).then(function (res) {
+        out.push(res.text);
+        if (!detected && res.detected) detected = res.detected;
+        return step();
+      });
+    }
+    return Promise.resolve().then(step);
+  }
+
+  function mymemory(text, target, source, signal) {
+    var src = baseCode(source || "en");
+    var tgt = baseCode(target);
+    var chunks = chunkText(text, 460);
+    var out = [], i = 0;
+    function step() {
+      if (i >= chunks.length) return { text: out.join(" "), detected: normCode(source || src) };
+      var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(chunks[i++]) +
+        "&langpair=" + encodeURIComponent(src) + "%7C" + encodeURIComponent(tgt);
+      return getJSON(url, signal).then(function (d) {
+        var t = d && d.responseData && d.responseData.translatedText;
+        if (!t || /MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(t)) throw new Error("mymemory failed");
+        out.push(t);
+        return step();
+      });
+    }
+    return Promise.resolve().then(step);
+  }
+
+  // --- translate loop ------------------------------------------------------
+  function translate() {
+    var text = srcEl.value;
+    var trimmed = text.replace(/\s+/g, " ").trim();
+    if (!trimmed) { setOut(""); setStatus(""); state.detected = ""; renderSourceLabel(); return; }
+    if (navigator.onLine === false) { setStatus("محتاج نت عشان الترجمة تشتغل."); return; }
+
+    var my = ++reqId;
+    if (controller) { try { controller.abort(); } catch (e) {} }
+    controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var signal = controller ? controller.signal : undefined;
+    var target = targetSel.value;
+
+    setStatus("جارٍ الترجمة…", true);
+
+    gtx(text, target, signal).catch(function (err) {
+      if (err && err.name === "AbortError") throw err;
+      return mymemory(text, target, state.detected, signal);
+    }).then(function (res) {
+      if (my !== reqId) return;
+      setOut(res.text);
+      if (res.detected) { state.detected = res.detected; renderSourceLabel(); }
+      setStatus("");
+    }).catch(function (err) {
+      if (my !== reqId || (err && err.name === "AbortError")) return;
+      setStatus("الترجمة مش راضية تشتغل دلوقتي. جرّب تاني كمان شوية.");
+    });
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(translate, 600);
+  }
+
+  // --- events --------------------------------------------------------------
+  srcEl.addEventListener("input", function () {
+    countEl.textContent = srcEl.value.length;
+    try { localStorage.setItem("tarjem.text", srcEl.value); } catch (e) {}
+    schedule();
+  });
+
+  targetSel.addEventListener("change", function () {
+    try { localStorage.setItem("tarjem.target", targetSel.value); } catch (e) {}
+    clearTimeout(timer);
+    translate();
+  });
+
+  clearBtn.addEventListener("click", function () {
+    srcEl.value = "";
+    countEl.textContent = "0";
+    try { localStorage.removeItem("tarjem.text"); } catch (e) {}
+    state.detected = "";
+    renderSourceLabel();
+    setOut("");
+    setStatus("");
+    srcEl.focus();
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = state.out;
+    if (!text) return;
+    function done() {
+      copyBtn.textContent = "تم النسخ ✓";
+      setTimeout(function () { copyBtn.textContent = "نسخ"; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  swapBtn.addEventListener("click", function () {
+    var prevTarget = targetSel.value;
+    var prevSource = state.detected;
+    if (state.out && srcEl.value.trim()) {
+      srcEl.value = state.out;
+      countEl.textContent = srcEl.value.length;
+      try { localStorage.setItem("tarjem.text", srcEl.value); } catch (e) {}
+      if (prevSource && NAME[prevSource] && prevSource !== prevTarget) targetSel.value = prevSource;
+      else targetSel.value = (prevTarget === "ar") ? "en" : "ar";
+    } else {
+      targetSel.value = (prevTarget === "ar") ? "en" : "ar";
+    }
+    try { localStorage.setItem("tarjem.target", targetSel.value); } catch (e) {}
+    state.detected = "";
+    renderSourceLabel();
+    setOut("");
+    clearTimeout(timer);
+    translate();
+  });
+
+  window.addEventListener("online", function () { if (srcEl.value.trim()) translate(); });
+
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    installBtn.classList.remove("hidden");
+  });
+  installBtn.addEventListener("click", function () {
+    if (!deferred) { installBtn.classList.add("hidden"); return; }
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; installBtn.classList.add("hidden"); });
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+
+  // first run
+  countEl.textContent = srcEl.value.length;
+  renderSourceLabel();
+  if (srcEl.value.trim()) translate();
+})();
+</script>
+</body>
+</html>
