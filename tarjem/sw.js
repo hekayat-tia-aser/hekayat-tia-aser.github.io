@@ -1,5 +1,5 @@
 /* ترجمة فورية — service worker (app shell cache only) */
-var CACHE = "tarjem-v2";
+var CACHE = "tarjem-v3";
 var ASSETS = [
   "./",
   "./index.html",
