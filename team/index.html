@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صفحة الفريق — شركة محمد</title>
+<meta name="description" content="كل الأدوات اللي بنشتغل بيها في مكان واحد. كل كارت بيفتح الأداة في تاب جديد.">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --accent:#0f766e; --accent-2:#14b8a6; --accent-ink:#ffffff;
+  --warn-bg:#fffaeb; --warn-line:#fec84b; --warn-ink:#7a4d00;
+  --radius:18px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+  min-height:100dvh;
+}
+a{color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:5;
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px; padding-top:calc(10px + env(safe-area-inset-top));
+  background:var(--card); border-bottom:1px solid var(--line);
+  box-shadow:0 1px 3px rgba(15,23,42,.04);
+}
+.mark{
+  flex:0 0 auto; width:40px; height:40px; border-radius:12px;
+  background:var(--accent); color:#fff; display:grid; place-items:center;
+  font-weight:700; font-size:17px;
+}
+.title{flex:1 1 auto; min-width:0}
+.title h1{margin:0; font-size:16.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.title .sub{display:block; font-size:11.5px; color:var(--muted); font-weight:500}
+
+/* ---------- page ---------- */
+.wrap{max-width:1080px; margin:0 auto; padding:16px 14px calc(28px + env(safe-area-inset-bottom))}
+.hero{margin:2px 0 16px}
+.hero h2{margin:0 0 4px; font-size:19px}
+.hero p{margin:0; color:var(--muted); font-size:14px}
+
+.grid{display:grid; gap:12px; grid-template-columns:1fr}
+
+.card{
+  display:flex; flex-direction:column; gap:6px;
+  text-decoration:none; color:var(--ink);
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:14px 15px;
+  box-shadow:var(--shadow);
+  transition:border-color .15s ease, transform .15s ease;
+}
+.card:hover{border-color:var(--accent-2)}
+.card:active{transform:scale(.995)}
+.card:focus-visible{outline:3px solid var(--accent-2); outline-offset:2px}
+.card .head{display:flex; align-items:center; gap:9px}
+.dot{flex:0 0 auto; width:10px; height:10px; border-radius:50%; background:var(--c,var(--accent))}
+.card b{font-size:15px; font-weight:700; line-height:1.4}
+.card p{margin:0; font-size:13px; color:var(--muted); line-height:1.6}
+.card .go{
+  margin-top:4px; font-size:11.5px; font-weight:700; color:var(--accent);
+  display:block; direction:ltr; text-align:right; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+
+.note{
+  margin-top:18px; background:var(--warn-bg); border:1px solid var(--warn-line);
+  color:var(--warn-ink); border-radius:14px; padding:11px 13px;
+  font-size:13px; line-height:1.65;
+}
+.note b{display:block; margin-bottom:2px}
+
+.foot{margin-top:16px; font-size:11.5px; color:var(--muted); text-align:center}
+
+@media (min-width:700px){
+  .grid{grid-template-columns:1fr 1fr; gap:14px}
+  .hero h2{font-size:21px}
+}
+@media (min-width:1080px){
+  .grid{grid-template-columns:1fr 1fr 1fr}
+  .wrap{padding:22px 18px 40px}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1220; --card:#111a2b; --ink:#e6edf7; --muted:#93a4bd; --line:#243146; --warn-bg:#2a2313; --warn-line:#7a5d13; --warn-ink:#f3d68a}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="mark" aria-hidden="true">ف</div>
+  <div class="title">
+    <h1>صفحة الفريق</h1>
+    <span class="sub">شركة محمد</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h2>كل الأدوات في مكان واحد</h2>
+    <p>كل كارت بيفتح الأداة في تاب جديد. كله مجاني، ومفيش اشتراك ولا دفع.</p>
+  </div>
+
+  <div class="grid">
+
+    <a class="card" href="/ai/" target="_blank" rel="noopener noreferrer">
+      <div class="head"><span class="dot" style="--c:#0f766e"></span><b>شات متعدد الموديلات</b></div>
+      <p>تكتب السؤال مرة واحدة، وأكتر من موديل ذكاء اصطناعي يرد عليك في نفس الشاشة. وتكمّل مع أي موديل لوحده.</p>
+      <span class="go">/ai/</span>
+    </a>
+
+    <a class="card" href="/tarjem/" target="_blank" rel="noopener noreferrer">
+      <div class="head"><span class="dot" style="--c:#14b8a6"></span><b>الترجمة الفورية</b></div>
+      <p>تكتب أي حاجة، والترجمة تظهر وهي بتتكتب. تفتح من الموبايل زي تطبيق.</p>
+      <span class="go">/tarjem/</span>
+    </a>
+
+    <a class="card" href="https://freelipsync.com/tools/cartoon-lip-sync" target="_blank" rel="noopener noreferrer">
+      <div class="head"><span class="dot" style="--c:#f59e0b"></span><b>FreeLipSync — تحريك فم الشخصية</b></div>
+      <p>صورة شخصية + صوت تطلع فيديو بفم بيتحرك. لحد ٢٠ ثانية للفيديو، بلا علامة مائية، جودة ٧٢٠p.</p>
+      <span class="go">freelipsync.com</span>
+    </a>
+
+    <a class="card" href="https://lipsync.studio/" target="_blank" rel="noopener noreferrer">
+      <div class="head"><span class="dot" style="--c:#8b5cf6"></span><b>Lipsync Studio</b></div>
+      <p>فم بيتحرك بجودة أعلى، ولغاية ٤K بعد الدخول. ١٥ كريديت مجانية كل يوم (الكريديت = ثانية).</p>
+      <span class="go">lipsync.studio</span>
+    </a>
+
+    <a class="card" href="https://kling.ai/app/" target="_blank" rel="noopener noreferrer">
+      <div class="head"><span class="dot" style="--c:#ef4444"></span><b>Kling — حركة الجسم والمشهد</b></div>
+      <p>حركة جسم وكاميرا ومشهد، مش حركة فم. كريديت مجاني يومي، وفيه علامة مائية على المجاني.</p>
+      <span class="go">kling.ai</span>
+    </a>
+
+    <a class="card" href="/my-tools/" target="_blank" rel="noopener noreferrer">
+      <div class="head"><span class="dot" style="--c:#0ea5e9"></span><b>موقع الأدوات</b></div>
+      <p>أربع أدوات مجانية شغالة في المتصفح: سيرة ذاتية، إدارة مشاريع، أدوات PDF، ومصروفات. مفيش حساب ولا تنزيل برامج.</p>
+      <span class="go">/my-tools/</span>
+    </a>
+
+    <a class="card" href="/channel/episodes.html" target="_blank" rel="noopener noreferrer">
+      <div class="head"><span class="dot" style="--c:#16a34a"></span><b>صفحة الحلقات</b></div>
+      <p>كل حلقات «حكايات تيا وآسر» في صفحة واحدة، ومعاها وصف قصير لكل حلقة.</p>
+      <span class="go">/channel/episodes.html</span>
+    </a>
+
+  </div>
+
+  <div class="note">
+    <b>المفاتيح تخص كل واحد لوحده</b>
+    مفاتيح الشات بتتحفظ على جهاز كل واحد، ومحدش يشارك مفتاحه مع حد تاني.
+  </div>
+
+  <div class="foot">الأدوات كلها مجانية.</div>
+</main>
+
+</body>
+</html>
