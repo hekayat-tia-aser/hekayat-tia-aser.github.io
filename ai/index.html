@@ -58,6 +58,14 @@ a{color:var(--accent)}
 .chip-btn .count{background:var(--accent); color:#fff; border-radius:999px; min-width:20px; height:20px; display:grid; place-items:center; font-size:11px; padding:0 6px}
 .chip-btn .lbl{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
+/* ---------- free video tools ---------- */
+.toolcard{display:block; text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 13px; margin-bottom:9px; box-shadow:var(--shadow)}
+.toolcard b{display:block; font-size:14px}
+.toolcard span{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+.toolcard em{display:inline-block; font-style:normal; font-size:11.5px; font-weight:700; color:var(--accent); margin-top:6px}
+.toolrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; max-width:420px}
+.toolrow a{flex:1 1 auto; text-align:center; text-decoration:none; font-size:12.5px; font-weight:600; padding:8px 10px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); background:var(--card)}
+
 /* ---------- chat ---------- */
 .chat{flex:1 1 auto; overflow-y:auto; overflow-x:hidden; padding:12px 10px 8px; -webkit-overflow-scrolling:touch}
 .timeline{display:flex; flex-direction:column; gap:8px; max-width:900px; margin:0 auto}
@@ -232,6 +240,7 @@ textarea#input:focus{border-color:var(--accent-2); background:#fff}
 @media (prefers-color-scheme:dark){
   :root{--bg:#0b1220; --card:#111a2b; --ink:#e6edf7; --muted:#93a4bd; --line:#243146; --danger-bg:#2a1416; --danger-line:#7f2a26; --warn-bg:#2a2313; --warn-line:#7a5d13; --warn-ink:#f3d68a}
   .icon-btn,.chip-btn,.mini,.target-chip,.btn,.ex,.keyrow input,.eye{background:#17233a; color:var(--ink)}
+  .toolrow a{background:#17233a}
   textarea#input{background:#17233a; color:var(--ink)}
   .mprov .mphead{background:#17233a}
   .help details{background:#111a2b}
@@ -246,6 +255,7 @@ textarea#input:focus{border-color:var(--accent-2); background:#fff}
     <h1>شات متعدد الموديلات</h1>
     <span class="sub" id="subtitle">بيبدأ…</span>
   </div>
+  <button class="chip-btn" id="btnTools" aria-label="أدوات الفيديو المجانية"><span class="lbl">أدوات فيديو</span></button>
   <button class="chip-btn" id="btnModels" aria-label="اختيار الموديلات">
     <span class="lbl">الموديلات</span><span class="count" id="modelCount">0</span>
   </button>
@@ -261,6 +271,11 @@ textarea#input:focus{border-color:var(--accent-2); background:#fff}
       <button class="ex" data-q="اشرحلي الفرق بين الذكاء الاصطناعي والتعلم الآلي في ٣ سطور.">اشرحلي الفرق بين الذكاء الاصطناعي والتعلم الآلي في ٣ سطور.</button>
       <button class="ex" data-q="اكتبلي رسالة قصيرة بالعامية المصرية أطلب فيها من صاحب الشقة تأجيل الإيجار أسبوع.">اكتبلي رسالة قصيرة بالعامية المصرية أطلب فيها من صاحب الشقة تأجيل الإيجار أسبوع.</button>
       <button class="ex" data-q="اقترح خمس أفكار فيديوهات قصيرة لقناة أطفال تعليمية.">اقترح خمس أفكار فيديوهات قصيرة لقناة أطفال تعليمية.</button>
+    </div>
+    <div class="toolrow" id="toolRow">
+      <a href="https://freelipsync.com/tools/cartoon-lip-sync" target="_blank" rel="noopener noreferrer">تحريك فم شخصية</a>
+      <a href="https://lipsync.studio/" target="_blank" rel="noopener noreferrer">Lipsync Studio</a>
+      <a href="https://kling.ai/app/" target="_blank" rel="noopener noreferrer">Kling</a>
     </div>
   </div>
 </main>
@@ -376,6 +391,41 @@ textarea#input:focus{border-color:var(--accent-2); background:#fff}
   </div>
   <div class="sbody">
     <div id="targetRows"></div>
+  </div>
+</section>
+
+<!-- ============ video tools sheet ============ -->
+<section class="sheet" id="sheetTools" aria-hidden="true">
+  <div class="grab"></div>
+  <div class="shead">
+    <h3>أدوات الفيديو المجانية</h3>
+    <button class="icon-btn" data-close="tools" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="sbody">
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">
+      أدوات خارجية بتفتح في تاب جديد. مجانية ومش محتاجة مفاتيح زي الموديلات.
+    </div>
+    <a class="toolcard" href="https://freelipsync.com/tools/cartoon-lip-sync" target="_blank" rel="noopener noreferrer">
+      <b>FreeLipSync — تحريك فم الشخصية</b>
+      <span>صورة شخصية + صوت ← فيديو فم بيتحرك. لحد 20 ثانية، بدون علامة مائية، 720p.</span>
+      <em>freelipsync.com</em>
+    </a>
+    <a class="toolcard" href="https://lipsync.studio/" target="_blank" rel="noopener noreferrer">
+      <b>Lipsync Studio — فم بيتحرك بجودة أعلى</b>
+      <span>15 كريديت مجانية كل يوم (الكريديت = ثانية). لغاية 4K و10 دقايق بعد الدخول.</span>
+      <em>lipsync.studio</em>
+    </a>
+    <a class="toolcard" href="https://kling.ai/app/" target="_blank" rel="noopener noreferrer">
+      <b>Kling — حركة الشخصية والكاميرا</b>
+      <span>حركة جسم ومشهد، مش حركة فم. كريديت مجاني يومي، وفيه علامة مائية على المجاني.</span>
+      <em>kling.ai</em>
+    </a>
+    <div style="font-size:11.5px;color:var(--muted);margin-top:10px">
+      الحسابات مسجّلة على إيميل محمد، والدخول محفوظ.
+    </div>
+  </div>
+  <div class="sfoot">
+    <button class="btn primary" data-close="tools">تم</button>
   </div>
 </section>
 
@@ -811,7 +861,7 @@ function updateComposer(){
 
 /* ================= sheets ================= */
 function openSheet(which){
-  var map={setup:'sheetSetup',models:'sheetModels',target:'sheetTarget'};
+  var map={setup:'sheetSetup',models:'sheetModels',target:'sheetTarget',tools:'sheetTools'};
   var scrim=$('scrim');
   scrim.classList.remove('hidden');
   requestAnimationFrame(function(){ scrim.classList.add('show'); });
@@ -820,7 +870,7 @@ function openSheet(which){
   document.body.dataset.sheet=which;
 }
 function closeSheets(){
-  ['sheetSetup','sheetModels','sheetTarget'].forEach(function(id){
+  ['sheetSetup','sheetModels','sheetTarget','sheetTools'].forEach(function(id){
     var s=$(id); s.classList.remove('open'); s.setAttribute('aria-hidden','true');
   });
   var scrim=$('scrim');
@@ -1024,6 +1074,7 @@ function bind(){
   });
   $('btnSettings').addEventListener('click', function(){ openSheet('setup'); renderSetup(); });
   $('btnModels').addEventListener('click', function(){ openSheet('models'); renderModels(); });
+  $('btnTools').addEventListener('click', function(){ openSheet('tools'); });
   $('btnTarget').addEventListener('click', function(){ openSheet('target'); renderTarget(); });
   $('scrim').addEventListener('click', closeSheets);
   document.querySelectorAll('[data-close]').forEach(function(b){
