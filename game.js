@@ -178,6 +178,10 @@ export function mountGame(root             , imgs      ) {
       b.innerHTML = `<span class="ic">${l.ic}</span>${i + 1}. ${l.name}<small>${l.skill}</small><span>${'⭐'.repeat(stars[i] || 0) || '&nbsp;'}</span>`;
       b.onclick = () => start(i); m.appendChild(b);
     });
+    const gl = document.createElement('a'); gl.className = 'lv'; gl.href = './game/';
+    gl.style.cssText = 'text-decoration:none;color:inherit';
+    gl.innerHTML = '<span class="ic">🌳</span>لعبة الجنينه<small>امشي مع تيا واختاري صح</small><span>&nbsp;</span>';
+    m.appendChild(gl);
     el.appendChild(m);
     later(() => say('p_menu'), 300);
   }
